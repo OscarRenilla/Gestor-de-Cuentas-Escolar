@@ -63,15 +63,24 @@ La barra de pestañas bajo la cabecera cambia de servicio. Todas comparten la li
 - Si una persona tiene un **mes completo**, no se pueden seleccionar días sueltos de ese mes.
 - Un mes completo se puede **desmarcar y cambiar por días sueltos, solo si no está pagado** (`E`, `T` o `F`). Si ya está pagado, el administrador debe cambiar antes su forma de pago desde ✏️ Editar (por ejemplo a `P`).
 - Al contratar un mes hay que quitar antes los días sueltos de ese mes.
-- **Los precios no vienen configurados**: el administrador debe fijar el precio del día suelto y del mes completo en **⚙️ Precios** antes de poder apuntar a nadie.
+- **Precios:**
+  - **Día suelto (Diario): 5 €** por día.
+  - **Mes completo (Mensual):** hay que elegir el **horario** antes de elegir el mes, y el precio depende del horario y del mes:
+
+    | Horario | SEP, DIC y JUN | Resto de meses |
+    |---|---|---|
+    | 7:30 – 9:00 | 40 € | 60 € |
+    | 8:00 – 9:00 | 31 € | 47 € |
+
+  - Para cambiar el horario de un mes ya añadido hay que quitarlo (solo si no está pagado) y volver a añadirlo con el otro horario.
 
 ### 📝 Otros (notas)
 - Solo sirve para crear notas. En lugar de personas aparecen notas con **Título** (equivale al nombre), **Asunto** (equivale al curso) y **Detalles** (texto libre).
 - Los filtros usan el **Asunto**: botones por asunto, buscador por título, asunto o detalles, y ordenación por Título o Asunto.
 - Cualquier usuario puede crear, editar y borrar notas. No dependen de la fecha.
 
-### ⚙️ Precios (administrador)
-Un cambio de precio solo afecta a los registros nuevos: los ya guardados conservan el importe con el que se crearon. Los bocadillos mantienen su precio fijo (2 € grande, 1 € pequeño).
+### 💶 Precios (administrador)
+Se cambian en **⚙️ Ajustes → 💶 Precios**. Un cambio de precio solo afecta a los registros nuevos: los ya guardados conservan el importe con el que se crearon. Los bocadillos mantienen su precio fijo (2 € grande, 1 € pequeño).
 
 El buscador de administración (🔎), la exportación, la facturación en lote y el historial de cambios funcionan con cada servicio: se elige en el desplegable **Servicio**.
 
@@ -130,7 +139,7 @@ Se abre el navegador en <http://127.0.0.1:5000>. Deja abierta la ventana negra d
 
 1. Pulsa el icono **🔐** de la cabecera e introduce la contraseña de administrador (por defecto `admin1234`).
 2. **Cambia la contraseña por defecto** (ver [Configuración](#configuración)).
-3. Pulsa **📄 Cargar nombres-curso** y adjunta tu archivo con **tres columnas**: *Nombre*, *Apellidos* y *Curso* (por ejemplo `Ana ; Pérez Gómez ; 3º EP`). La primera fila puede ser el encabezado (se ignora). Las personas con curso `PROF` o `PAS` se tratan como empleados. Si el archivo trae solo dos columnas (*Nombre completo* y *Curso*), se separa el nombre de los apellidos de forma aproximada (primera palabra = nombre), y puedes corregirlo después en **👥 Personas**.
+3. Pulsa **⚙️ Ajustes → 📄 Cargar nombres-curso** y adjunta tu archivo con **tres columnas**: *Nombre*, *Apellidos* y *Curso* (por ejemplo `Ana ; Pérez Gómez ; 3º EP`). La primera fila puede ser el encabezado (se ignora). Las personas con curso `PROF` o `PAS` se tratan como empleados. Si el archivo trae solo dos columnas (*Nombre completo* y *Curso*), se separa el nombre de los apellidos de forma aproximada (primera palabra = nombre), y puedes corregirlo después en **👥 Personas**.
 4. Elige *Reemplazar* para empezar de cero o *Añadir* para ampliar el listado actual.
 
 > ⚠️ **Reemplazar** borra todo el listado **y todos los pedidos existentes**. Haz una copia de seguridad antes.
@@ -201,11 +210,17 @@ Precios: **Grande 2 €**, **Pequeño 1 €** (constantes `PRECIO_GRANDE` y `PRE
 
 ## Modo administrador
 
-Pulsa **🔐**, escribe la contraseña y aparecen los botones de administración.
+Pulsa **🔐**, escribe la contraseña y aparecen los botones de administración. En su lugar aparece el icono **⚙️ Ajustes**, un desplegable con:
+
+- **👥 Personas**, **💶 Precios** y **📄 Cargar nombres-curso**.
+- **🔠 Tamaño del texto:** alterna entre **Grande** (por defecto) y **Normal**; cada pulsación cambia al otro modo y la aplicación recuerda tu elección en ese navegador. La impresión no cambia de tamaño.
+- **🚪 Salir admin.**
+
+El botón **🔎 Administración** (buscador avanzado) sigue en la cabecera.
 
 ### 👥 Gestionar personas
 
-El botón **👥 Personas** abre una ventana con el listado completo, un buscador y un formulario:
+La opción **⚙️ Ajustes → 👥 Personas** abre una ventana con el listado completo, un buscador y un formulario:
 
 - **Añadir:** escribe nombre, apellidos y curso y pulsa *Añadir persona*. Si el curso es `PROF` o `PAS` se guarda como empleado. No se permiten duplicados (mismo nombre y curso, sin distinguir tildes ni mayúsculas).
 - **Editar:** pulsa ✏️ para corregir el nombre, los apellidos o el curso; sus pedidos se conservan.
